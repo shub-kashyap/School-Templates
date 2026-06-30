@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* ── Static palette (used by ThemeContext as token values) ── */
+:root {
+  --yellow: #FFD93D;
+  --orange: #FF6B35;
+  --green: #4CAF50;
+  --blue: #2196F3;
+  --purple: #9C27B0;
+  --pink: #E91E63;
+
+  /* ── Dynamic theme tokens (overridden by ThemeContext via JS) ── */
+  --primary: #FF6B35;
+  --primary-light: #FFF3EE;
+  --accent: #FFD93D;
+  --accent-light: #FFFBE6;
+  --bg: #FFF9F0;
+  --bg2: #FFF3E0;
+  --dark: #1A1A2E;
+  --text: #1A1A2E;
+  --text-muted: #666;
+  --nav-bg: #ffffff;
+  --nav-active-bg: #FFF3EE;
+  --nav-active-color: #FF6B35;
+  --btn-shadow: rgba(255,107,53,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* Make every section background also animate smoothly */
+section {
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 15px var(--btn-shadow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px var(--btn-shadow);
+}
+
+.btn-secondary {
+  background: var(--nav-bg);
+  color: var(--primary);
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 16px;
+  border: 2px solid var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+}
+.btn-secondary:hover { background: var(--primary); color: white; }
+
+.section-title {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.section-sub {
+  color: var(--text-muted);
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto 48px;
+  line-height: 1.7;
+}
+
+/* Smooth theme transitions */
+*, *::before, *::after {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
